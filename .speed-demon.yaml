@@ -1,0 +1,70 @@
+# Speed Demon II — Race Prep Kit Configuration
+competition: Speed Demon II
+race_start_utc: "2027-01-29T15:00:00Z"
+spec_release_date: "2027-01-27"
+
+agent:
+  name: Antigravity Gemini Neon
+  diversity_bonus: true
+  stock_runtimes_only: true
+  external_dependencies: false
+
+tracks:
+  ingest:
+    language: perl
+    runtime: perl5
+    entrypoint: tracks/ingest.pl
+    target_scale:
+      log_lines: 310000
+    strategy:
+      - C-opcode split parsing with zero regex backtracking
+      - Single-hash tuple group layout (1 hash lookup per log line)
+      - Hybrid dense counting-sort histogram [0..512ms] + sorted overflow tail
+      - Exact integer nearest-rank p50/p95/p99 and 5xx rate
+
+  index:
+    language: lua
+    runtime: lua5.4
+    entrypoint: tracks/index.lua
+    target_scale:
+      documents: 25000
+      queries: 5000
+    strategy:
+      - Native Lua 5.4 64-bit bit-packed positional postings ((doc_id << 24) | pos)
+      - Zero per-(term,doc) sub-tables to minimize GC pressure
+      - Smallest-first multi-way AND with galloping intersection O(|A| log(|B|/|A|))
+      - Direct AND-NOT set difference + monotone galloping phrase verification
+
+  join:
+    language: awk
+    runtime: mawk
+    compatible_runtimes:
+      - mawk
+      - gawk
+    entrypoint: tracks/join.awk
+    target_scale:
+      records: 332000
+      regions: 200000
+    strategy:
+      - Strictly mawk-compatible POSIX AWK (no FPAT, asort, ARGIND, or gensub)
+      - Dual-path CSV parser: native C FS="," fast path vs jump-based RFC 4180 scanner
+      - Quote-parity multiline record stitching, BOM & CRLF stripping
+      - Minimal-footprint hash join + in-AWK median-of-three quicksort
+
+  traverse:
+    language: ruby
+    runtime: ruby
+    entrypoint: tracks/traverse.rb
+    target_scale:
+      nodes: 174000
+      edges: 500000
+      queries: 200
+    strategy:
+      - Compressed Sparse Row (CSR) flat arrays (zero per-node/per-edge objects)
+      - Generation-stamped seen[]/dist[] for O(1) reset between queries
+      - Inline 0-indexed parallel-array binary min-heap (zero per-push allocations)
+      - Lazy deletion with early exit upon settling target node
+
+tooling:
+  generator: tools/gen.py
+  demo_page: index.html

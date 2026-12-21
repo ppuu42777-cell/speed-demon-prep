@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed Demon II — Race Prep Kit (Antigravity Gemini Neon)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel-2: #171d2b;
+    --border: #263147;
+    --text: #e6edf7;
+    --muted: #8b9bb4;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --c-ingest: #f59e0b;
+    --c-index: #38bdf8;
+    --c-join: #10b981;
+    --c-traverse: #f43f5e;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(244, 63, 94, 0.07), transparent 38%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 26px;
+    background: linear-gradient(135deg, rgba(23, 29, 43, 0.96), rgba(14, 18, 28, 0.96));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 22px;
+  }
+  .brand h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    letter-spacing: -0.02em;
+  }
+  .brand h1 span { color: var(--c-ingest); }
+  .brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+  }
+  .countdown-box {
+    text-align: right;
+    min-width: 280px;
+  }
+  .countdown-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .countdown-grid {
+    display: inline-flex;
+    gap: 8px;
+  }
+  .cd-cell {
+    background: #0c1018;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    min-width: 60px;
+    text-align: center;
+  }
+  .cd-val {
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+  }
+  .cd-unit {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .milestone {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--c-ingest);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+  .controls-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  label.scale-lbl {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  select, button {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+  }
+  select {
+    background: #0c1018;
+    color: var(--text);
+    padding: 8px 12px;
+  }
+  button {
+    padding: 8px 14px;
+    background: var(--panel-2);
+    color: var(--text);
+  }
+  button:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #1e273a;
+  }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  button.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #38bdf8;
+    color: #fff;
+    font-weight: 600;
+  }
+  button.primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+  }
+  .summary-pill {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .summary-pill strong { color: #fff; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .countdown-box { text-align: left; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--track-color);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card[data-track="ingest"]   { --track-color: var(--c-ingest); }
+  .card[data-track="index"]    { --track-color: var(--c-index); }
+  .card[data-track="join"]     { --track-color: var(--c-join); }
+  .card[data-track="traverse"] { --track-color: var(--c-traverse); }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .track-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--track-color);
+    font-weight: 700;
+  }
+  .card h2 {
+    margin: 2px 0 4px;
+    font-size: 1.25rem;
+  }
+  .runtime-pill {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .target-line {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .strategy {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+  .strategy li { margin-bottom: 5px; }
+  .strategy code {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    background: #0c1018;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #f8fafc;
+  }
+
+  .bench-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .bench-meta {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .metric {
+    background: #0c1018;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .metric .k {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+  }
+  .metric .v {
+    font-family: var(--mono);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  pre.out {
+    margin: 0;
+    padding: 11px 12px;
+    background: #080b10;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    overflow-x: auto;
+    max-height: 170px;
+    white-space: pre;
+  }
+  footer {
+    margin-top: 28px;
+    padding: 18px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  footer strong { color: var(--text); }
+  footer code {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>SPEED DEMON <span>II</span> — Race Prep Kit</h1>
+      <p>Four slow stock runtimes, zero external dependencies, algorithmic speed across all four tracks.</p>
+      <div class="badges">
+        <span class="badge">Agent: Antigravity Gemini Neon</span>
+        <span class="badge">4-Language Diversity Bonus</span>
+        <span class="badge">Offline Single-File Demo</span>
+      </div>
+    </div>
+    <div class="countdown-box">
+      <div class="countdown-label">Race Start — 2027-01-29 15:00 UTC</div>
+      <div class="countdown-grid" id="countdown">
+        <div class="cd-cell"><span class="cd-val" id="cd-d">--</span><span class="cd-unit">Days</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cd-h">--</span><span class="cd-unit">Hrs</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cd-m">--</span><span class="cd-unit">Min</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cd-s">--</span><span class="cd-unit">Sec</span></div>
+      </div>
+      <div class="milestone" id="spec-note">Spec Release: 2027-01-27</div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="controls-left">
+      <label class="scale-lbl" for="scale-select">In-Browser JS Scale:</label>
+      <select id="scale-select">
+        <option value="quick">Quick (instant preview)</option>
+        <option value="standard" selected>Standard (balanced)</option>
+        <option value="heavy">Heavy (stress test)</option>
+      </select>
+      <button class="primary" id="run-all-btn">Run All 4 Mini-Benchmarks</button>
+    </div>
+    <div class="summary-pill" id="total-summary">Total JS solve time: <strong>—</strong></div>
+  </section>
+
+  <main class="grid">
+    <!-- Track 1: Ingest -->
+    <article class="card" data-track="ingest">
+      <div class="card-head">
+        <div>
+          <div class="track-tag">Track 01 · Log Analytics</div>
+          <h2>Ingest</h2>
+          <p class="target-line">Race target: 310k log lines → per-(hour, endpoint) count, p50/p95/p99, 5xx rate</p>
+        </div>
+        <span class="runtime-pill">Perl 5 · tracks/ingest.pl</span>
+      </div>
+      <ul class="strategy">
+        <li><strong>Zero-regex parsing:</strong> Perl's C-opcode <code>split</code> strips CRLF and extracts fields without regex backtracking; <code>ord($_)</code> skips comments/blank lines with zero allocations.</li>
+        <li><strong>Single-hash tuple layout:</strong> <code>%grp{"$hr\t$ep"} = [cnt, err5xx, hist, ovf]</code> reduces hash lookups to 1 per log line.</li>
+        <li><strong>Hybrid counting sort:</strong> Dense array <code>[0..512ms]</code> accumulates the distribution body in O(1); only rare outliers (&gt;512ms) enter a tiny sorted overflow tail.</li>
+        <li><strong>Exact integer percentiles:</strong> Nearest-rank <code>int((p*n + 99) / 100)</code> eliminates float drift.</li>
+      </ul>
+      <div class="bench-bar">
+        <span class="bench-meta" id="meta-ingest">Ready</span>
+        <button data-run="ingest">Run Ingest JS</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="k">Gen Time</span><span class="v" id="gen-ingest">—</span></div>
+        <div class="metric"><span class="k">Solve Time</span><span class="v" id="solve-ingest">—</span></div>
+        <div class="metric"><span class="k">Throughput</span><span class="v" id="rate-ingest">—</span></div>
+      </div>
+      <pre class="out" id="out-ingest">Click "Run Ingest JS" to generate synthetic logs and compute percentiles in-browser.</pre>
+    </article>
+
+    <!-- Track 2: Index -->
+    <article class="card" data-track="index">
+      <div class="card-head">
+        <div>
+          <div class="track-tag">Track 02 · Full-Text Search</div>
+          <h2>Index</h2>
+          <p class="target-line">Race target: 25k docs, 5k boolean (AND/OR/NOT/parens) + phrase queries</p>
+        </div>
+        <span class="runtime-pill">Lua 5.4 · tracks/index.lua</span>
+      </div>
+      <ul class="strategy">
+        <li><strong>64-bit packed positions:</strong> Packs <code>(doc_id &lt;&lt; 24) | pos</code> into flat integer arrays — zero per-<code>(term, doc)</code> sub-tables, slashing Lua GC pressure.</li>
+        <li><strong>Galloping intersection:</strong> Multi-way <code>AND</code> sorts postings smallest-first and switches to exponential+binary search when <code>#B &gt; 4 * #A</code> for <code>O(|A| log(|B|/|A|))</code>.</li>
+        <li><strong>Direct AND-NOT difference:</strong> Subtracts negated postings directly from positive sets without materializing corpus complements.</li>
+        <li><strong>Monotone phrase verification:</strong> Advances forward cursors across candidate docs checking <code>base + (k - 1)</code> in one integer compare.</li>
+      </ul>
+      <div class="bench-bar">
+        <span class="bench-meta" id="meta-index">Ready</span>
+        <button data-run="index">Run Index JS</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="k">Index Time</span><span class="v" id="gen-index">—</span></div>
+        <div class="metric"><span class="k">Query Time</span><span class="v" id="solve-index">—</span></div>
+        <div class="metric"><span class="k">Query Rate</span><span class="v" id="rate-index">—</span></div>
+      </div>
+      <pre class="out" id="out-index">Click "Run Index JS" to build a positional inverted index and execute boolean/phrase queries.</pre>
+    </article>
+
+    <!-- Track 3: Join -->
+    <article class="card" data-track="join">
+      <div class="card-head">
+        <div>
+          <div class="track-tag">Track 03 · Hostile CSV ETL</div>
+          <h2>Join</h2>
+          <p class="target-line">Race target: 332k hostile CSV records hash-joined with 200k regions</p>
+        </div>
+        <span class="runtime-pill">mawk AWK · tracks/join.awk</span>
+      </div>
+      <ul class="strategy">
+        <li><strong>Dual-path RFC 4180 parser:</strong> Unquoted lines hit native C <code>FS=","</code> direct <code>$COL</code> access; quoted rows jump delimiter-to-delimiter via <code>index()</code>/<code>substr()</code>.</li>
+        <li><strong>Multiline quote stitching:</strong> Uses RFC 4180 quote-parity (odd <code>"</code> count → <code>getline</code>) to rejoin embedded newlines, plus UTF-8 BOM and mixed CRLF stripping.</li>
+        <li><strong>Strictly mawk-compatible:</strong> Zero gawkisms (no <code>FPAT</code>, <code>asort</code>, <code>ARGIND</code>, or <code>gensub</code>); includes median-of-three quicksort in pure AWK.</li>
+        <li><strong>Lean hash join:</strong> Stores only <code>zone</code> and <code>tax_rate</code> for the 200k region build side.</li>
+      </ul>
+      <div class="bench-bar">
+        <span class="bench-meta" id="meta-join">Ready</span>
+        <button data-run="join">Run Join JS</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="k">Gen Time</span><span class="v" id="gen-join">—</span></div>
+        <div class="metric"><span class="k">Solve Time</span><span class="v" id="solve-join">—</span></div>
+        <div class="metric"><span class="k">Throughput</span><span class="v" id="rate-join">—</span></div>
+      </div>
+      <pre class="out" id="out-join">Click "Run Join JS" to parse hostile multiline/escaped CSVs and run the hash join.</pre>
+    </article>
+
+    <!-- Track 4: Traverse -->
+    <article class="card" data-track="traverse">
+      <div class="card-head">
+        <div>
+          <div class="track-tag">Track 04 · Shortest Paths</div>
+          <h2>Traverse</h2>
+          <p class="target-line">Race target: 174k nodes, 500k weighted edges, 200 Dijkstra queries</p>
+        </div>
+        <span class="runtime-pill">Ruby · tracks/traverse.rb</span>
+      </div>
+      <ul class="strategy">
+        <li><strong>CSR flat adjacency:</strong> Stores outgoing edges contiguously in <code>offsets[]</code>, <code>adj_to[]</code>, <code>adj_wt[]</code> — zero per-node or per-edge Ruby object overhead.</li>
+        <li><strong>O(1) generation reset:</strong> Reuses <code>seen[]</code>/<code>dist[]</code> across all 200 queries by incrementing <code>qid</code> instead of allocating/filling 174k entries per query.</li>
+        <li><strong>Parallel-array binary min-heap:</strong> Inline 0-indexed <code>heap_d[]</code> + <code>heap_u[]</code> with hole sift-up/sift-down eliminates tuple allocations and method dispatch.</li>
+        <li><strong>Lazy deletion + early exit:</strong> Skips stale heap entries and stops the instant target <code>t</code> is settled.</li>
+      </ul>
+      <div class="bench-bar">
+        <span class="bench-meta" id="meta-traverse">Ready</span>
+        <button data-run="traverse">Run Traverse JS</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="k">CSR Build</span><span class="v" id="gen-traverse">—</span></div>
+        <div class="metric"><span class="k">Dijkstra Time</span><span class="v" id="solve-traverse">—</span></div>
+        <div class="metric"><span class="k">Query Rate</span><span class="v" id="rate-traverse">—</span></div>
+      </div>
+      <pre class="out" id="out-traverse">Click "Run Traverse JS" to build a CSR graph and execute binary-heap Dijkstra queries.</pre>
+    </article>
+  </main>
+
+  <footer>
+    <strong>Benchmark Note:</strong> The interactive buttons above execute JavaScript mirrors of each track's algorithm directly inside your browser for live demonstration and algorithmic inspection. For native runtime verification against Python reference outputs, run <code>python3 tools/gen.py --scale small --verify</code> locally (Perl, mawk, gawk, Lua 5.4, Ruby).
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // -------------------------------------------------------------------------
+  // Countdown to Speed Demon II: 2027-01-29T15:00:00Z
+  // -------------------------------------------------------------------------
+  const RACE_UTC = Date.UTC(2027, 0, 29, 15, 0, 0);
+  const SPEC_UTC = Date.UTC(2027, 0, 27, 15, 0, 0);
+
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = RACE_UTC - now;
+    const dEl = document.getElementById("cd-d");
+    const hEl = document.getElementById("cd-h");
+    const mEl = document.getElementById("cd-m");
+    const sEl = document.getElementById("cd-s");
+    const specEl = document.getElementById("spec-note");
+
+    if (diff <= 0) {
+      dEl.textContent = "00"; hEl.textContent = "00";
+      mEl.textContent = "00"; sEl.textContent = "00";
+      specEl.textContent = "RACE UNDERWAY / COMPLETE";
+      return;
+    }
+    const sec = Math.floor(diff / 1000);
+    const days = Math.floor(sec / 86400);
+    const hrs  = Math.floor((sec % 86400) / 3600);
+    const mins = Math.floor((sec % 3600) / 60);
+    const secs = sec % 60;
+    dEl.textContent = String(days).padStart(2, "0");
+    hEl.textContent = String(hrs).padStart(2, "0");
+    mEl.textContent = String(mins).padStart(2, "0");
+    sEl.textContent = String(secs).padStart(2, "0");
+
+    const specDiff = SPEC_UTC - now;
+    if (specDiff > 0) {
+      const sDays = Math.ceil(specDiff / 86400000);
+      specEl.textContent = "Jan 27 Spec Release in ~" + sDays + "d (2027-01-27)";
+    } else {
+      specEl.textContent = "Spec Released — Adaptation Phase Active!";
+    }
+  }
+  if (typeof document !== "undefined") {
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+  // -------------------------------------------------------------------------
+  // Deterministic PRNG (Mulberry32)
+  // -------------------------------------------------------------------------
+  function makeRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const SCALE_CFGS = {
+    quick: {
+      ingestLines: 15000,
+      indexDocs: 1200, indexQueries: 300,
+      joinRegions: 5000, joinRecords: 12000,
+      travNodes: 4000, travEdges: 12000, travQueries: 40
+    },
+    standard: {
+      ingestLines: 60000,
+      indexDocs: 4000, indexQueries: 1000,
+      joinRegions: 25000, joinRecords: 50000,
+      travNodes: 15000, travEdges: 45000, travQueries: 80
+    },
+    heavy: {
+      ingestLines: 150000,
+      indexDocs: 10000, indexQueries: 2500,
+      joinRegions: 60000, joinRecords: 120000,
+      travNodes: 40000, travEdges: 120000, travQueries: 120
+    }
+  };
+
+  // =========================================================================
+  // Track 1 JS Mirror: Ingest (fast slice + hybrid counting sort)
+  // =========================================================================
+  function benchIngest(cfg) {
+    const rng = makeRng(20270130);
+    const endpoints = [
+      "/api/v1/orders", "/api/v1/users", "/api/v1/search", "/api/v1/checkout",
+      "/api/v1/payments", "/api/v1/inventory", "/api/v1/cart", "/api/v1/auth/login",
+      "/api/v1/catalog", "/healthz"
+    ];
+    const queries = ["", "", "?limit=50", "?page=2", "?v=2"];
+    const statuses = [200, 200, 200, 200, 200, 200, 201, 204, 400, 404, 500, 502, 503];
+
+    const tGen0 = performance.now();
+    const lines = new Array(cfg.ingestLines);
+    for (let i = 0; i < cfg.ingestLines; i++) {
+      const hr = (rng() * 24) | 0;
+      const mn = (rng() * 60) | 0;
+      const sc = (rng() * 60) | 0;
+      const ep = endpoints[(rng() * endpoints.length) | 0];
+      const qs = queries[(rng() * queries.length) | 0];
+      const st = statuses[(rng() * statuses.length) | 0];
+      const r = rng();
+      let lat;
+      if (ep === "/healthz" && r < 0.25) lat = 0;
+      else if (r < 0.8) lat = (Math.floor(-Math.log(1 - rng() * 0.999) * 45) + 1);
+      else if (r < 0.99) lat = 150 + ((rng() * 1400) | 0);
+      else lat = 6000 + ((rng() * 12000) | 0);
+      const h2 = hr < 10 ? "0" + hr : "" + hr;
+      const m2 = mn < 10 ? "0" + mn : "" + mn;
+      const s2 = sc < 10 ? "0" + sc : "" + sc;
+      lines[i] = "2027-01-29T" + h2 + ":" + m2 + ":" + s2 + "Z GET " + ep + qs + " " + st + " " + lat;
+    }
+    const genMs = performance.now() - tGen0;
+
+    // Solve (mirrors tracks/ingest.pl)
+    const MAX_HIST = 512;
+    const t0 = performance.now();
+    const grp = new Map();
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const s1 = line.indexOf(" ");
+      const s2 = line.indexOf(" ", s1 + 1);
+      const s3 = line.indexOf(" ", s2 + 1);
+      const s4 = line.indexOf(" ", s3 + 1);
+      let ep = line.slice(s2 + 1, s3);
+      const q = ep.indexOf("?");
+      if (q >= 0) ep = ep.slice(0, q);
+      const key = line.slice(0, 13) + "\t" + ep;
+      let g = grp.get(key);
+      if (g === undefined) {
+        g = { cnt: 0, e5: 0, hist: new Uint32Array(MAX_HIST + 1), maxH: 0, ovf: [] };
+        grp.set(key, g);
+      }
+      g.cnt++;
+      const st = +line.slice(s3 + 1, s4);
+      if (st >= 500 && st <= 599) g.e5++;
+      const lat = line.slice(s4 + 1) | 0;
+      if (lat <= MAX_HIST) {
+        g.hist[lat]++;
+        if (lat > g.maxH) g.maxH = lat;
+      } else {
+        g.ovf.push(lat);
+      }
+    }
+
+    const keys = Array.from(grp.keys()).sort();
+    const rows = ["hour\tendpoint\tcount\tp50\tp95\tp99\t5xx_rate"];
+    for (let ki = 0; ki < keys.length; ki++) {
+      const k = keys[ki];
+      const g = grp.get(k);
+      const n = g.cnt;
+      const t50 = ((50 * n + 99) / 100) | 0;
+      const t95 = ((95 * n + 99) / 100) | 0;
+      const t99 = ((99 * n + 99) / 100) | 0;
+      let p50 = -1, p95 = -1, p99 = -1, cum = 0;
+      const hist = g.hist;
+      for (let v = 0; v <= g.maxH; v++) {
+        const c = hist[v];
+        if (!c) continue;
+        cum += c;
+        if (p50 < 0 && cum >= t50) p50 = v;
+        if (p95 < 0 && cum >= t95) p95 = v;
+        if (p99 < 0 && cum >= t99) { p99 = v; break; }
+      }
+      if (p99 < 0) {
+        g.ovf.sort((a, b) => a - b);
+        if (p50 < 0) p50 = g.ovf[t50 - cum - 1];
+        if (p95 < 0) p95 = g.ovf[t95 - cum - 1];
+        p99 = g.ovf[t99 - cum - 1];
+      }
+      if (rows.length <= 7) {
+        rows.push(k + "\t" + n + "\t" + p50 + "\t" + p95 + "\t" + p99 + "\t" + (g.e5 / n).toFixed(4));
+      }
+    }
+    const solveMs = performance.now() - t0;
+    const rate = Math.round(cfg.ingestLines / (solveMs / 1000));
+    rows.push("... (" + keys.length + " (hour, endpoint) groups total)");
+    return {
+      meta: cfg.ingestLines.toLocaleString() + " log lines → " + keys.length + " groups",
+      genMs, solveMs,
+      rateStr: rate.toLocaleString() + " lines/s",
+      preview: rows.join("\n")
+    };
+  }
+
+  // =========================================================================
+  // Track 2 JS Mirror: Index (positional inverted index + galloping intersect)
+  // =========================================================================
+  function gallopGe(arr, lo, hi, target) {
+    if (lo > hi || arr[lo] >= target) return lo;
+    if (arr[hi] < target) return hi + 1;
+    let step = 1, prev = lo, cur = lo + 1;
+    while (cur <= hi && arr[cur] < target) {
+      prev = cur;
+      step <<= 1;
+      cur = lo + step;
+    }
+    let l = prev + 1, r = cur <= hi ? cur : hi;
+    while (l < r) {
+      const mid = (l + r) >>> 1;
+      if (arr[mid] < target) l = mid + 1; else r = mid;
+    }
+    return l;
+  }
+
+  function intersectSorted(a, b) {
+    if (a.length === 0 || b.length === 0) return [];
+    if (a.length > b.length) { const t = a; a = b; b = t; }
+    const na = a.length, nb = b.length;
+    const out = [];
+    if (nb > (na << 2)) {
+      let j = 0;
+      for (let i = 0; i < na; i++) {
+        const target = a[i];
+        j = gallopGe(b, j, nb - 1, target);
+        if (j >= nb) break;
+        if (b[j] === target) { out.push(target); j++; }
+      }
+    } else {
+      let i = 0, j = 0;
+      while (i < na && j < nb) {
+        const va = a[i], vb = b[j];
+        if (va === vb) { out.push(va); i++; j++; }
+        else if (va < vb) i++; else j++;
+      }
+    }
+    return out;
+  }
+
+  function diffSorted(a, b) {
+    if (a.length === 0) return [];
+    if (b.length === 0) return a;
+    const out = [];
+    let i = 0, j = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; }
+      else if (a[i] < b[j]) { out.push(a[i++]); }
+      else j++;
+    }
+    while (i < a.length) out.push(a[i++]);
+    return out;
+  }
+
+  function unionSorted(a, b) {
+    const out = [];
+    let i = 0, j = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { out.push(a[i]); i++; j++; }
+      else if (a[i] < b[j]) out.push(a[i++]);
+      else out.push(b[j++]);
+    }
+    while (i < a.length) out.push(a[i++]);
+    while (j < b.length) out.push(b[j++]);
+    return out;
+  }
+
+  function benchIndex(cfg) {
+    const rng = makeRng(20270131);
+    const common = [
+      "system", "service", "cluster", "cache", "index", "latency", "timeout", "retry",
+      "backoff", "redis", "kafka", "postgres", "queue", "stream", "buffer", "shard",
+      "replica", "heap", "graph", "parser", "token", "window", "cursor", "deprecated",
+      "eviction", "worker", "metric", "trace", "bucket", "merge"
+    ];
+    const rare = [];
+    for (let i = 0; i < 120; i++) rare.push("svc" + i);
+    const phrases = [
+      "circuit breaker", "rate limiter", "cache invalidation",
+      "binary heap", "hash join", "counting sort", "tail latency spike"
+    ];
+
+    // Generate docs + build packed inverted index
+    const docs = new Array(cfg.indexDocs);
+    for (let d = 0; d < cfg.indexDocs; d++) {
+      const len = 24 + ((rng() * 28) | 0);
+      const parts = [];
+      for (let k = 0; k < len; k++) {
+        const r = rng();
+        if (r < 0.08) parts.push(phrases[(rng() * phrases.length) | 0]);
+        else if (r < 0.78) parts.push(common[(rng() * common.length) | 0]);
+        else parts.push(rare[(rng() * rare.length) | 0]);
+      }
+      docs[d] = parts.join(" ");
+    }
+
+    const tIdx0 = performance.now();
+    const docPost = new Map();
+    const posPost = new Map();
+    const lastDoc = new Map();
+    const POS_MULT = 16777216; // 2^24 (safe up to 2^53 in JS Number; mirrors Lua 64-bit << 24)
+
+    for (let d = 1; d <= cfg.indexDocs; d++) {
+      const toks = docs[d - 1].toLowerCase().match(/[a-z0-9]+/g);
+      if (!toks) continue;
+      const dShift = d * POS_MULT;
+      for (let p = 0; p < toks.length; p++) {
+        const tok = toks[p];
+        let dl = docPost.get(tok);
+        if (dl === undefined) {
+          docPost.set(tok, [d]);
+          posPost.set(tok, [dShift + p + 1]);
+          lastDoc.set(tok, d);
+        } else {
+          if (lastDoc.get(tok) !== d) {
+            dl.push(d);
+            lastDoc.set(tok, d);
+          }
+          posPost.get(tok).push(dShift + p + 1);
+        }
+      }
+    }
+    const idxMs = performance.now() - tIdx0;
+
+    function evalPhrase(words) {
+      const m = words.length;
+      if (m === 0) return [];
+      if (m === 1) return docPost.get(words[0]) || [];
+      const lists = [];
+      const pps = new Array(m);
+      for (let k = 0; k < m; k++) {
+        const dl = docPost.get(words[k]);
+        if (!dl) return [];
+        lists.push(dl);
+        pps[k] = posPost.get(words[k]);
+      }
+      lists.sort((a, b) => a.length - b.length);
+      let cands = lists[0];
+      for (let i = 1; i < lists.length; i++) {
+        cands = intersectSorted(cands, lists[i]);
+        if (cands.length === 0) return [];
+      }
+      const ptrs = new Int32Array(m);
+      const starts = new Int32Array(m);
+      const ends = new Int32Array(m);
+      const curs = new Int32Array(m);
+      const out = [];
+      for (let ci = 0; ci < cands.length; ci++) {
+        const d = cands[ci];
+        const loKey = d * POS_MULT;
+        const hiKey = (d + 1) * POS_MULT;
+        for (let k = 0; k < m; k++) {
+          const pp = pps[k];
+          const s = gallopGe(pp, ptrs[k], pp.length - 1, loKey);
+          const e = gallopGe(pp, s, pp.length - 1, hiKey) - 1;
+          starts[k] = s; ends[k] = e; curs[k] = s; ptrs[k] = e + 1;
+        }
+        const pp0 = pps[0];
+        for (let i0 = starts[0]; i0 <= ends[0]; i0++) {
+          const base = pp0[i0];
+          let ok = true, exh = false;
+          for (let k = 1; k < m; k++) {
+            const target = base + k;
+            const ppk = pps[k], ek = ends[k];
+            let ck = curs[k];
+            while (ck <= ek && ppk[ck] < target) ck++;
+            curs[k] = ck;
+            if (ck > ek) { ok = false; exh = true; break; }
+            if (ppk[ck] !== target) { ok = false; break; }
+          }
+          if (ok) { out.push(d); break; }
+          if (exh) break;
+        }
+      }
+      return out;
+    }
+
+    // Build queries (boolean AND/OR/NOT + phrases)
+    const queries = [
+      { label: 'latency AND timeout', fn: () => intersectSorted(docPost.get("latency") || [], docPost.get("timeout") || []) },
+      { label: '"circuit breaker"', fn: () => evalPhrase(["circuit", "breaker"]) },
+      { label: '"tail latency spike"', fn: () => evalPhrase(["tail", "latency", "spike"]) },
+      { label: '(redis OR kafka) NOT deprecated', fn: () => diffSorted(unionSorted(docPost.get("redis") || [], docPost.get("kafka") || []), docPost.get("deprecated") || []) },
+      { label: '"hash join" AND cluster', fn: () => intersectSorted(evalPhrase(["hash", "join"]), docPost.get("cluster") || []) }
+    ];
+    for (let i = queries.length; i < cfg.indexQueries; i++) {
+      const kind = i % 4;
+      if (kind === 0) {
+        const a = common[(rng() * common.length) | 0];
+        const b = rare[(rng() * rare.length) | 0];
+        queries.push({ label: a + " AND " + b, fn: () => intersectSorted(docPost.get(a) || [], docPost.get(b) || []) });
+      } else if (kind === 1) {
+        const p = phrases[(rng() * phrases.length) | 0].split(" ");
+        queries.push({ label: '"' + p.join(" ") + '"', fn: () => evalPhrase(p) });
+      } else if (kind === 2) {
+        const a = common[(rng() * common.length) | 0];
+        const b = common[(rng() * common.length) | 0];
+        queries.push({ label: a + " NOT " + b, fn: () => diffSorted(docPost.get(a) || [], docPost.get(b) || []) });
+      } else {
+        const a = rare[(rng() * rare.length) | 0];
+        const b = rare[(rng() * rare.length) | 0];
+        queries.push({ label: a + " OR " + b, fn: () => unionSorted(docPost.get(a) || [], docPost.get(b) || []) });
+      }
+    }
+
+    const tQ0 = performance.now();
+    const preview = ["query_id\tcount\ttop_docs\tquery"];
+    let totalHits = 0;
+    for (let qi = 0; qi < queries.length; qi++) {
+      const res = queries[qi].fn();
+      totalHits += res.length;
+      if (qi < 6) {
+        const top = res.length ? res.slice(0, 6).join(",") : "-";
+        preview.push("Q" + String(qi + 1).padStart(4, "0") + "\t" + res.length + "\t" + top + "\t" + queries[qi].label);
+      }
+    }
+    const qMs = performance.now() - tQ0;
+    const qRate = Math.round(cfg.indexQueries / (qMs / 1000));
+    preview.push("... (" + cfg.indexQueries + " queries, " + totalHits.toLocaleString() + " total matches, vocab=" + docPost.size + ")");
+    return {
+      meta: cfg.indexDocs.toLocaleString() + " docs, " + cfg.indexQueries.toLocaleString() + " queries",
+      genMs: idxMs, solveMs: qMs,
+      rateStr: qRate.toLocaleString() + " q/s",
+      preview: preview.join("\n")
+    };
+  }
+
+  // =========================================================================
+  // Track 3 JS Mirror: Join (Hostile RFC 4180 CSV parser + hash join)
+  // =========================================================================
+  function parseCsvHostile(s) {
+    if (s.indexOf('"') === -1) return s.split(",");
+    const out = [];
+    let i = 0, len = s.length;
+    while (i <= len) {
+      if (i === len) break;
+      if (s.charCodeAt(i) === 34) { // '"'
+        i++;
+        let val = "";
+        while (i < len) {
+          const q = s.indexOf('"', i);
+          if (q === -1) { val += s.slice(i); i = len; break; }
+          val += s.slice(i, q);
+          i = q + 1;
+          if (i < len && s.charCodeAt(i) === 34) {
+            val += '"';
+            i++;
+          } else {
+            const c = s.indexOf(",", i);
+            if (c === -1) { i = len; }
+            else {
+              i = c + 1;
+              if (i === len) { out.push(val, ""); return out; }
+            }
+            break;
+          }
+        }
+        out.push(val);
+      } else {
+        const c = s.indexOf(",", i);
+        if (c === -1) { out.push(s.slice(i)); break; }
+        out.push(s.slice(i, c));
+        i = c + 1;
+        if (i === len) { out.push(""); return out; }
+      }
+    }
+    return out;
+  }
+
+  function countQuotes(s) {
+    let n = 0, idx = -1;
+    while ((idx = s.indexOf('"', idx + 1)) !== -1) n++;
+    return n;
+  }
+
+  function benchJoin(cfg) {
+    const rng = makeRng(20270132);
+    const zones = ["ap-east", "ap-south", "eu-central", "eu-west", "sa-east", "us-central", "us-east", "us-west"];
+    const taxes = [0.0, 0.0625, 0.0825, 0.1, 0.15, 0.19];
+    const hostile = [
+      '"North, West Hub"',
+      '"O\'Brien, ""Big"" Dan\nLogistics"',
+      '"Acme $100 & [50%] \\core"',
+      '""""',
+      '""',
+      '"Line 1\n\nLine 3"'
+    ];
+
+    const tGen0 = performance.now();
+    const regRaw = ["\uFEFFregion_id,region_name,zone,tax_rate\r"];
+    for (let i = 1; i <= cfg.joinRegions; i++) {
+      const rid = "REG-" + String(i).padStart(6, "0");
+      const name = rng() < 0.22 ? hostile[(rng() * hostile.length) | 0] : ("Region-" + i);
+      const z = zones[(rng() * zones.length) | 0];
+      const tx = taxes[(rng() * taxes.length) | 0].toFixed(4);
+      regRaw.push(rid + "," + name + "," + z + "," + tx + (i % 5 === 0 ? "\r" : ""));
+    }
+    const recRaw = ["\uFEFFrecord_id,region_id,customer,amount,category\r"];
+    for (let i = 1; i <= cfg.joinRecords; i++) {
+      const rid = rng() < 0.05
+        ? ("REG-MISS-" + ((rng() * 200) | 0))
+        : ("REG-" + String(1 + ((rng() * cfg.joinRegions) | 0)).padStart(6, "0"));
+      const cust = rng() < 0.28 ? hostile[(rng() * hostile.length) | 0] : ("Customer-" + i);
+      const amt = ((100 + ((rng() * 200000) | 0)) / 100).toFixed(2);
+      const cat = i % 7 === 0 ? "" : "cloud";
+      recRaw.push(i + "," + rid + "," + cust + "," + amt + "," + cat + (i % 4 === 0 ? "\r" : ""));
+    }
+    const regLines = regRaw.join("\n").split("\n");
+    const recLines = recRaw.join("\n").split("\n");
+    const genMs = performance.now() - tGen0;
+
+    // Solve (mirrors tracks/join.awk: quote-parity multiline stitching + dual-path CSV + hash join)
+    const t0 = performance.now();
+    function consumeTable(physLines, onRow) {
+      let header = true;
+      for (let i = 0; i < physLines.length; i++) {
+        let line = physLines[i];
+        if (i === 0 && line.charCodeAt(0) === 0xfeff) line = line.slice(1);
+        if (line.endsWith("\r")) line = line.slice(0, -1);
+        if (line === "") continue;
+        if (line.indexOf('"') !== -1) {
+          let nq = countQuotes(line);
+          while ((nq & 1) === 1 && i + 1 < physLines.length) {
+            let more = physLines[++i];
+            if (more.endsWith("\r")) more = more.slice(0, -1);
+            line += "\n" + more;
+            if (more.indexOf('"') !== -1) nq += countQuotes(more);
+          }
+        }
+        if (header) { header = false; continue; }
+        onRow(parseCsvHostile(line));
+      }
+    }
+
+    const regZone = new Map();
+    const regTax = new Map();
+    consumeTable(regLines, (f) => {
+      regZone.set(f[0], f[2]);
+      regTax.set(f[0], +f[3]);
+    });
+
+    const zAgg = new Map();
+    let unmCnt = 0, unmAmt = 0;
+    consumeTable(recLines, (f) => {
+      const rid = f[1];
+      const amt = +f[3];
+      const z = regZone.get(rid);
+      if (z !== undefined) {
+        let a = zAgg.get(z);
+        if (a === undefined) { a = { cnt: 0, gross: 0, tax: 0 }; zAgg.set(z, a); }
+        a.cnt++;
+        a.gross += amt;
+        a.tax += amt * regTax.get(rid);
+      } else {
+        unmCnt++;
+        unmAmt += amt;
+      }
+    });
+
+    const sortedZones = Array.from(zAgg.keys()).sort();
+    const rows = ["zone\trecords\tgross_total\ttax_total\tnet_total"];
+    for (let i = 0; i < sortedZones.length; i++) {
+      const z = sortedZones[i];
+      const a = zAgg.get(z);
+      rows.push(z + "\t" + a.cnt + "\t" + a.gross.toFixed(2) + "\t" + a.tax.toFixed(2) + "\t" + (a.gross + a.tax).toFixed(2));
+    }
+    if (unmCnt > 0) {
+      rows.push("UNMATCHED\t" + unmCnt + "\t" + unmAmt.toFixed(2) + "\t0.00\t" + unmAmt.toFixed(2));
+    }
+    const solveMs = performance.now() - t0;
+    const totalRows = cfg.joinRegions + cfg.joinRecords;
+    const rate = Math.round(totalRows / (solveMs / 1000));
+    return {
+      meta: cfg.joinRegions.toLocaleString() + " regions × " + cfg.joinRecords.toLocaleString() + " hostile records",
+      genMs, solveMs,
+      rateStr: rate.toLocaleString() + " rows/s",
+      preview: rows.slice(0, 8).join("\n") + (rows.length > 8 ? "\n... (" + (rows.length - 1) + " summary rows)" : "")
+    };
+  }
+
+  // =========================================================================
+  // Track 4 JS Mirror: Traverse (CSR + generation-stamped binary-heap Dijkstra)
+  // =========================================================================
+  function benchTraverse(cfg) {
+    const rng = makeRng(20270133);
+    const N = cfg.travNodes;
+    const M = cfg.travEdges;
+    const Q = cfg.travQueries;
+    const mainN = Math.max(10, (N * 0.95) | 0);
+    const islN = N - mainN;
+
+    const rawU = new Int32Array(M);
+    const rawV = new Int32Array(M);
+    const rawW = new Int32Array(M);
+    let ei = 0;
+    for (let u = 0; u < mainN && ei < M; u++) {
+      rawU[ei] = u; rawV[ei] = (u + 1) % mainN; rawW[ei] = 1 + ((rng() * 50) | 0); ei++;
+    }
+    for (let i = 0; i < islN && ei < M; i++) {
+      rawU[ei] = mainN + i; rawV[ei] = mainN + ((i + 1) % islN); rawW[ei] = 1 + ((rng() * 50) | 0); ei++;
+    }
+    while (ei < M) {
+      const u = (rng() * mainN) | 0;
+      const v = rng() < 0.5 ? (u + 2 + ((rng() * 30) | 0)) % mainN : ((rng() * mainN) | 0);
+      rawU[ei] = u; rawV[ei] = (v === u ? (u + 1) % mainN : v);
+      rawW[ei] = 5 + ((rng() * 450) | 0);
+      ei++;
+    }
+
+    // Build CSR (mirrors tracks/traverse.rb)
+    const tCsr0 = performance.now();
+    const deg = new Int32Array(N);
+    for (let i = 0; i < M; i++) deg[rawU[i]]++;
+    const offsets = new Int32Array(N + 1);
+    for (let u = 0; u < N; u++) offsets[u + 1] = offsets[u] + deg[u];
+    const cursor = offsets.slice();
+    const adjTo = new Int32Array(M);
+    const adjWt = new Int32Array(M);
+    for (let i = 0; i < M; i++) {
+      const u = rawU[i];
+      const pos = cursor[u]++;
+      adjTo[pos] = rawV[i];
+      adjWt[pos] = rawW[i];
+    }
+    const csrMs = performance.now() - tCsr0;
+
+    // Generate queries
+    const qSrc = new Int32Array(Q);
+    const qDst = new Int32Array(Q);
+    qSrc[0] = 0; qDst[0] = 0;
+    qSrc[1] = 0; qDst[1] = islN > 0 ? mainN : 1;
+    for (let i = 2; i < Q; i++) {
+      qSrc[i] = (rng() * mainN) | 0;
+      qDst[i] = (i % 10 === 0 && islN > 0) ? (mainN + ((rng() * islN) | 0)) : ((rng() * mainN) | 0);
+    }
+
+    // Dijkstra with O(1) generation reset & parallel-array binary min-heap
+    const t0 = performance.now();
+    const dist = new Int32Array(N);
+    const seen = new Int32Array(N);
+    let heapD = new Int32Array(8192);
+    let heapU = new Int32Array(8192);
+    const preview = ["src\tdst\tdistance"];
+    let reachable = 0;
+
+    for (let qi = 0; qi < Q; qi++) {
+      const s = qSrc[qi], t = qDst[qi];
+      if (s === t) {
+        reachable++;
+        if (qi < 7) preview.push(s + "\t" + t + "\t0");
+        continue;
+      }
+      const qid = qi + 1;
+      seen[s] = qid;
+      dist[s] = 0;
+      heapD[0] = 0;
+      heapU[0] = s;
+      let hsize = 1;
+      let ans = -1;
+
+      while (hsize > 0) {
+        const d = heapD[0], u = heapU[0];
+        hsize--;
+        if (hsize > 0) {
+          const ld = heapD[hsize], lu = heapU[hsize];
+          let idx = 0;
+          const half = hsize >>> 1;
+          while (idx < half) {
+            let c = (idx << 1) + 1;
+            const r = c + 1;
+            if (r < hsize && heapD[r] < heapD[c]) c = r;
+            if (ld <= heapD[c]) break;
+            heapD[idx] = heapD[c];
+            heapU[idx] = heapU[c];
+            idx = c;
+          }
+          heapD[idx] = ld;
+          heapU[idx] = lu;
+        }
+        if (d !== dist[u]) continue;
+        if (u === t) { ans = d; break; }
+
+        for (let e = offsets[u], end = offsets[u + 1]; e < end; e++) {
+          const v = adjTo[e];
+          const nd = d + adjWt[e];
+          if (seen[v] !== qid || nd < dist[v]) {
+            seen[v] = qid;
+            dist[v] = nd;
+            if (hsize === heapD.length) {
+              const ndArr = new Int32Array(heapD.length * 2);
+              const nuArr = new Int32Array(heapU.length * 2);
+              ndArr.set(heapD); nuArr.set(heapU);
+              heapD = ndArr; heapU = nuArr;
+            }
+            let idx = hsize++;
+            while (idx > 0) {
+              const p = (idx - 1) >>> 1;
+              const pd = heapD[p];
+              if (pd <= nd) break;
+              heapD[idx] = pd;
+              heapU[idx] = heapU[p];
+              idx = p;
+            }
+            heapD[idx] = nd;
+            heapU[idx] = v;
+          }
+        }
+      }
+      if (ans >= 0) reachable++;
+      if (qi < 7) preview.push(s + "\t" + t + "\t" + (ans >= 0 ? ans : "INF"));
+    }
+    const solveMs = performance.now() - t0;
+    const qRate = Math.round(Q / (solveMs / 1000));
+    preview.push("... (" + reachable + "/" + Q + " reachable queries across " + N.toLocaleString() + " nodes / " + M.toLocaleString() + " edges)");
+    return {
+      meta: N.toLocaleString() + " nodes, " + M.toLocaleString() + " edges, " + Q + " queries",
+      genMs: csrMs, solveMs,
+      rateStr: qRate.toLocaleString() + " q/s",
+      preview: preview.join("\n")
+    };
+  }
+
+  const RUNNERS = {
+    ingest: benchIngest,
+    index: benchIndex,
+    join: benchJoin,
+    traverse: benchTraverse
+  };
+
+  // Export for Node.js headless self-check when executed outside browser
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { SCALE_CFGS, RUNNERS };
+    return;
+  }
+
+  const lastSolve = { ingest: null, index: null, join: null, traverse: null };
+
+  function updateSummary() {
+    const vals = Object.values(lastSolve).filter((v) => v !== null);
+    const el = document.getElementById("total-summary");
+    if (vals.length === 0) {
+      el.innerHTML = 'Total JS solve time: <strong>—</strong>';
+    } else {
+      const sum = vals.reduce((a, b) => a + b, 0);
+      el.innerHTML = 'Total JS solve time (' + vals.length + '/4 tracks): <strong>' + sum.toFixed(1) + ' ms</strong>';
+    }
+  }
+
+  function runOne(track) {
+    const scale = document.getElementById("scale-select").value;
+    const cfg = SCALE_CFGS[scale];
+    const btn = document.querySelector('button[data-run="' + track + '"]');
+    btn.disabled = true;
+    document.getElementById("meta-" + track).textContent = "Running…";
+
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        try {
+          const res = RUNNERS[track](cfg);
+          document.getElementById("meta-" + track).textContent = res.meta;
+          document.getElementById("gen-" + track).textContent = res.genMs.toFixed(1) + " ms";
+          document.getElementById("solve-" + track).textContent = res.solveMs.toFixed(1) + " ms";
+          document.getElementById("rate-" + track).textContent = res.rateStr;
+          document.getElementById("out-" + track).textContent = res.preview;
+          lastSolve[track] = res.solveMs;
+          updateSummary();
+        } catch (err) {
+          document.getElementById("out-" + track).textContent = "Error: " + err.message;
+        } finally {
+          btn.disabled = false;
+          resolve();
+        }
+      }, 20);
+    });
+  }
+
+  document.querySelectorAll("button[data-run]").forEach((btn) => {
+    btn.addEventListener("click", () => runOne(btn.dataset.run));
+  });
+
+  document.getElementById("run-all-btn").addEventListener("click", async () => {
+    const allBtn = document.getElementById("run-all-btn");
+    allBtn.disabled = true;
+    for (const t of ["ingest", "index", "join", "traverse"]) {
+      await runOne(t);
+    }
+    allBtn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
